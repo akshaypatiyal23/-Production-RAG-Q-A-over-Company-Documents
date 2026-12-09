@@ -1,0 +1,411 @@
+{
+  "documents": [
+    {
+      "doc_id": "hr_travel_policy",
+      "file": "hr_travel_policy.docx",
+      "title": "Travel and Expense Policy",
+      "department": "hr",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_leave_policy",
+      "file": "hr_leave_policy.md",
+      "title": "Leave Policy",
+      "department": "hr",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_onboarding_guide",
+      "file": "hr_onboarding_guide.md",
+      "title": "New Hire Onboarding Guide",
+      "department": "hr",
+      "sensitivity": "public",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_code_of_conduct",
+      "file": "hr_code_of_conduct.md",
+      "title": "Code of Conduct",
+      "department": "hr",
+      "sensitivity": "public",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_performance_review",
+      "file": "hr_performance_review.md",
+      "title": "Performance Review Process",
+      "department": "hr",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_remote_work",
+      "file": "hr_remote_work.md",
+      "title": "Remote Work Policy",
+      "department": "hr",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "hr_salary_bands",
+      "file": "hr_salary_bands.md",
+      "title": "Salary Band Structure",
+      "department": "hr",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_q3_revenue_report",
+      "file": "fin_q3_revenue_report.pdf",
+      "title": "Q3 Revenue Report",
+      "department": "finance",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "finance_manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_budget_2027",
+      "file": "fin_budget_2027.md",
+      "title": "Annual Budget 2027",
+      "department": "finance",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "finance_manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_expense_approval",
+      "file": "fin_expense_approval.md",
+      "title": "Expense Approval Matrix",
+      "department": "finance",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_procurement_policy",
+      "file": "fin_procurement_policy.docx",
+      "title": "Procurement Policy",
+      "department": "finance",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_invoice_process",
+      "file": "fin_invoice_process.md",
+      "title": "Invoice Processing",
+      "department": "finance",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "fin_payroll_calendar",
+      "file": "fin_payroll_calendar.md",
+      "title": "Payroll Calendar",
+      "department": "finance",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "finance_manager"
+      ]
+    },
+    {
+      "doc_id": "fin_audit_findings_2026",
+      "file": "fin_audit_findings_2026.pdf",
+      "title": "2026 Audit Findings",
+      "department": "finance",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "finance_manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_coding_standards",
+      "file": "eng_coding_standards.md",
+      "title": "Engineering Coding Standards",
+      "department": "engineering",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_incident_response",
+      "file": "eng_incident_response.md",
+      "title": "Incident Response Runbook",
+      "department": "engineering",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_api_auth",
+      "file": "eng_api_auth.md",
+      "title": "API Authentication Guide",
+      "department": "engineering",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_deploy_runbook",
+      "file": "eng_deploy_runbook.docx",
+      "title": "Production Deploy Runbook",
+      "department": "engineering",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_laptop_setup",
+      "file": "eng_laptop_setup.txt",
+      "title": "Laptop and Equipment Setup",
+      "department": "engineering",
+      "sensitivity": "public",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "eng_database_migration",
+      "file": "eng_database_migration.md",
+      "title": "Database Migration Plan",
+      "department": "engineering",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "legal_nda_template",
+      "file": "legal_nda_template.docx",
+      "title": "NDA Template Guide",
+      "department": "legal",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "legal_counsel",
+        "manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "legal_contract_approval",
+      "file": "legal_contract_approval.pdf",
+      "title": "Contract Approval Policy",
+      "department": "legal",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "legal_data_privacy",
+      "file": "legal_data_privacy.md",
+      "title": "Customer Data Privacy",
+      "department": "legal",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "legal_litigation_hold",
+      "file": "legal_litigation_hold.md",
+      "title": "Litigation Hold Notice",
+      "department": "legal",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "legal_counsel"
+      ]
+    },
+    {
+      "doc_id": "legal_open_source_policy",
+      "file": "legal_open_source_policy.md",
+      "title": "Open Source Policy",
+      "department": "legal",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "sales_discount_policy",
+      "file": "sales_discount_policy.md",
+      "title": "Discount Policy",
+      "department": "sales",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "sales_pricing_2027",
+      "file": "sales_pricing_2027.pdf",
+      "title": "2027 Pricing Sheet",
+      "department": "sales",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "manager",
+        "finance_manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "sales_pipeline_q4",
+      "file": "sales_pipeline_q4.md",
+      "title": "Q4 Pipeline Review",
+      "department": "sales",
+      "sensitivity": "confidential",
+      "allowed_roles": [
+        "manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "sales_commission_plan",
+      "file": "sales_commission_plan.md",
+      "title": "Commission Plan",
+      "department": "sales",
+      "sensitivity": "restricted",
+      "allowed_roles": [
+        "manager",
+        "finance_manager",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "sales_playbook",
+      "file": "sales_playbook.docx",
+      "title": "Sales Discovery Playbook",
+      "department": "sales",
+      "sensitivity": "internal",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    },
+    {
+      "doc_id": "company_holidays_2027",
+      "file": "company_holidays_2027.txt",
+      "title": "Company Holidays 2027",
+      "department": "company",
+      "sensitivity": "public",
+      "allowed_roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "legal_counsel",
+        "executive"
+      ]
+    }
+  ]
+}

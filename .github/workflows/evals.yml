@@ -1,0 +1,45 @@
+name: RAG evals
+
+# Runs on every pull request. If any metric drops below its threshold,
+# or a single permission leak is found, the job fails and the PR cannot be merged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      # Deterministic and free, so every PR gets the same result. To test the real
+      # models, add an OPENAI_API_KEY repository secret and remove these two lines.
+      EMBEDDING_BACKEND: hash
+      LLM_BACKEND: extractive
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Rebuild the sample documents
+        run: python scripts/build_dataset.py
+
+      - name: Ingest documents into the index
+        run: python rag_pipeline.py ingest
+
+      - name: Run the eval suite (fails the build on regression or leak)
+        run: python evals/run_evals.py
+
+      - name: Save the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            evals/results.json
+            evals/results.md
