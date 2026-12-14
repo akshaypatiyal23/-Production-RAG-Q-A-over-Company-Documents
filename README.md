@@ -34,7 +34,7 @@ JSON response: answer, citations (doc_id + chunk_id), grounded, trace_id
 | `qa_engine.py` | Part B: answers with citations, refusals and traces |
 | `fs_tools.py` | The Milestone 1 file tools, used to read documents |
 | `config.py` | All settings in one place |
-| `company_docs/` | 31 sample documents in .md, .txt, .docx and .pdf, plus `manifest.json` |
+| `company_docs/` | 32 sample documents in .md, .txt, .docx and .pdf, plus `manifest.json` |
 | `scripts/build_dataset.py` | Regenerates the sample documents |
 | `evals/eval_questions.json` | 45 eval questions |
 | `evals/run_evals.py` | Runs the suite, prints metrics, fails the build when needed |
@@ -62,8 +62,10 @@ Choose one configuration:
 **Option A, offline (no key, free, deterministic).** This is the default when no key is set. It is what the CI uses.
 
 ```bash
-cp .env.example .env               # then leave the OpenAI line blank or commented out
+cp .env.example .env               # then comment out or blank the OPENAI_API_KEY line
 ```
+
+A key that is set, even a placeholder, switches the project to OpenAI mode, so make sure the line is commented out or empty.
 
 **Option B, real models (best answers).** Create a key at https://platform.openai.com/api-keys (billing must be enabled), then put it in `.env`:
 
@@ -79,11 +81,11 @@ If you only have an OpenRouter key, set `EMBEDDING_BACKEND=hash` (OpenRouter doe
 ## Ingest the documents
 
 ```bash
-python scripts/build_dataset.py    # creates the 31 sample documents (only needed once)
+python scripts/build_dataset.py    # creates the 32 sample documents (only needed once)
 python rag_pipeline.py ingest      # chunks, embeds and indexes them
 ```
 
-Ingestion prints a warning for any file that has no access rules. Those files are locked to everyone.
+Ingestion prints a warning for any file that has no access rules. Those files are locked to everyone. The 32 documents are the 31 with access rules plus `unlisted_board_minutes.md`, which is deliberately left out of the manifest to test the default lock.
 
 ---
 
@@ -265,10 +267,24 @@ Fixes: a stemmer so "deleted", "delete" and "deletes" match; a few more stopword
 
 ## Demo video (3 to 4 minutes)
 
-1. **Same question, two roles (1 min):** run `qa_engine.py "What was Q3 revenue?"` as `intern` (refusal), then as `finance_manager` (cited answer). Point out that the intern is not told the document exists.
-2. **Cited answer and its trace (1 min):** show the citations in the answer, then open the matching `trace_id` line in `traces/traces.jsonl` and point to the access filter, the scores, and the latency.
-3. **A change that breaks quality (1 min):** change `MIN_SUPPORT` in `config.py` to `0.3`, run `python evals/run_evals.py`, show the failed build and the exit code, then change it back.
-4. **Metrics table (30 seconds):** show `evals/results.md`.
+Before recording, run the setup and ingestion steps above so the demo runs offline, and do not create a `.env` file that holds a real key.
+
+1. **Intro (20 seconds):** show the architecture diagram at the top of this README.
+2. **Same question, two roles (1 min):**
+   ```bash
+   python qa_engine.py "What was Q3 revenue?" --role intern
+   python qa_engine.py "What was Q3 revenue?" --role finance_manager
+   ```
+   The intern gets the same generic refusal a missing document gets, so the intern cannot tell that the document exists.
+3. **Cited answer and its trace (1 min):** show the `[1]` citation in the finance manager's answer, then open the matching trace:
+   ```bash
+   tail -1 traces/traces.jsonl | python -m json.tool
+   ```
+   Point to `access_filters`, the scores of the top chunk, and the `latency_ms` block.
+4. **A change that breaks quality, caught by CI (1 min):** on a new branch, set `MIN_SUPPORT = 0.3` in `config.py`, commit, push, and open a pull request. Show the failing Actions run and the log line `refusal_accuracy = 0.688 (minimum: 0.9)` with `BUILD FAILED`. Then revert the change, push again, and show the check turning green.
+5. **Metrics table (30 seconds):** show `evals/results.md` and read out two or three numbers.
+
+Mention that the demo runs in offline mode with a hash embedder, so the scores are not a measure of real-model quality, and that the A01 question is a known miss.
 
 ---
 
@@ -290,7 +306,7 @@ jupytext --to notebook experiments/experiments.py
 - **Access rules are static.** A role is either allowed or not. There is no per-user permission system.
 - **No reranker.** The brief marks it optional, and it is not included.
 - **The LLM mode was not run here.** The code path was tested with a fake model, but not against the real API.
-- **The workflow was not run on GitHub.** It was checked for valid YAML. Push to a repository to see it run.
+- **The workflow was not run on GitHub yet.** It was checked for valid YAML. Push to a repository with Actions enabled to see it run, and record the first green and red runs.
 
 ---
 
