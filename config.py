@@ -23,7 +23,7 @@ TOP_K = 5                                    # chunks returned per search
 RRF_K = 60                                   # constant used when merging two rankings
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "1200"))  # largest structure-aware chunk
 FIXED_CHUNK_CHARS = 400                      # fixed-size chunks (only for the experiment)
-MIN_SUPPORT = 0.6                            # extractive answers: share of question words a sentence must contain
+MIN_SUPPORT = 0.3                            # extractive answers: share of question words a sentence must contain
 
 # "openai" needs OPENAI_API_KEY. "hash" and "extractive" run fully offline.
 _HAS_KEY = bool(os.getenv("OPENAI_API_KEY"))
